@@ -1,0 +1,1 @@
+import express from'express';import{incidents}from'./domain.mjs';const d=incidents(),a=express();a.get('/health',(_,r)=>r.json({status:'ok',incidents:d.items.length}));const p=Number(process.env.INCIDENT_PORT)||20400;a.listen(p,'0.0.0.0',()=>console.log(`Incident management service on 0.0.0.0:${p}`));
